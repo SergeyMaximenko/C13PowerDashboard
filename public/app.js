@@ -244,7 +244,7 @@ function render(data, example = false) {
   $('battery-load').hidden = stale || batteryWatts === null;
   $('battery-load-value').textContent = batteryWatts === null ? '—' : decimal.format(batteryWatts < 1000 ? batteryWatts : batteryWatts / 1000);
   $('battery-load-unit').textContent = batteryWatts !== null && batteryWatts < 1000 ? 'Вт' : 'кВт';
-  // Warning for residents: the battery feeds the house and will switch off at 15%.
+  // Warning for residents: the battery feeds the house and will switch off at 6% (the generator should start below 10%).
   $('battery-warning').hidden = !(!stale && grid === 'off' && data.batteryMode === 'discharging');
   // The logo glows in the colour of the state: green (mains), amber (generator), red (no power); no glow while unknown.
   $('brandmark').dataset.state = stale ? 'unknown' : grid === 'on' ? 'on' : generator === 'on' ? 'gen' : grid === 'off' ? 'off' : 'unknown';
