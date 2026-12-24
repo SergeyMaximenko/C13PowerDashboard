@@ -114,3 +114,27 @@ test('consumption is visible only while the building is supplied by the inverter
     assert.equal(element('load').hidden, !visible);
   }
 });
+test('the tree garland takes the same colour as the logo: mains, generator, no power, unknown', async () => {
+  const source = await readFile(new URL('../public/app.js', import.meta.url), 'utf8');
+  const elements = new Map();
+  const element = id => {
+    if (!elements.has(id)) elements.set(id, { textContent: '', hidden: false, dataset: {} });
+    return elements.get(id);
+  };
+  const context = vm.createContext({ Date, Intl, URL, document: {
+    getElementById: element, querySelector: () => ({ content: 'local' })
+  } });
+  vm.runInContext(source.slice(0, source.indexOf('async function api(')), context);
+  const base = { collectedAt: Date.now(), output: 'on', grid: 'off', soc: 60, batteryMode: 'discharging', loadWatts: 330 };
+  for (const [changes, state] of [
+    [{ grid: 'on' }, 'on'],
+    [{ generator: { state: 'on' } }, 'gen'],
+    [{}, 'off'],
+    [{ stale: true }, 'unknown']
+  ]) {
+    context.data = { ...base, ...changes };
+    vm.runInContext('render(data)', context);
+    assert.equal(element('xmas-tree').dataset.state, state);
+    assert.equal(element('brandmark').dataset.state, state);
+  }
+});
