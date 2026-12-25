@@ -410,14 +410,11 @@ async function openSchedule() {
 }
 $('open-schedule').addEventListener('click', openSchedule);
 $('close-schedule').addEventListener('click', () => $('schedule-dialog').close());
-// A click on the darkened page around the window closes it. The window's own padding also reports the dialog as the
-// target, so the pointer position decides; both the press and the release must be outside.
-let pressedOutside = false;
-function outsideSchedule(event) {
-  const dialog = $('schedule-dialog');
-  if (event.target !== dialog) return false;
-  const box = dialog.getBoundingClientRect();
-  return event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom;
-}
-$('schedule-dialog').addEventListener('pointerdown', event => { pressedOutside = outsideSchedule(event); });
-$('schedule-dialog').addEventListener('click', event => { if (pressedOutside && outsideSchedule(event)) $('schedule-dialog').close(); });
+// The dialog is an invisible layer over the whole screen with the visible window inside it, so a tap beside the window
+// lands on the dialog itself. (iPhone Safari does not reliably turn a tap on ::backdrop into a click.) A drag that
+// started in the window, such as selecting text, does not close it.
+let pressedInWindow = false;
+$('schedule-dialog').addEventListener('pointerdown', event => { pressedInWindow = event.target !== $('schedule-dialog'); });
+$('schedule-dialog').addEventListener('click', event => {
+  if (!pressedInWindow && event.target === $('schedule-dialog')) $('schedule-dialog').close();
+});

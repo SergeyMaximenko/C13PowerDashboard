@@ -18,7 +18,7 @@ function page({ example = false, answer = () => Response.json(report()) } = {}) 
   const element = id => {
     if (!elements.has(id)) elements.set(id, { textContent: '', innerHTML: '', hidden: false, dataset: {}, listeners: {}, opened: 0,
       addEventListener(type, handler) { this.listeners[type] = handler; }, showModal() { this.opened++; },
-      closed: 0, close() { this.closed++; }, getBoundingClientRect: () => ({ left: 100, right: 500, top: 100, bottom: 400 }) });
+      closed: 0, close() { this.closed++; } });
     return elements.get(id);
   };
   class Clock extends Date { static now() { return NOW; } }
@@ -73,19 +73,19 @@ test('a quick answer opens the window with the text ready; a slow one shows "loa
   assert.equal(slow.element('schedule-dialog').opened, 1); // not opened a second time, even if it was closed meanwhile
 });
 
-test('a click outside the window closes it, a click inside does not', () => {
+test('a tap beside the window closes it, a tap in the window does not', () => {
   const p = page();
-  const dialog = p.element('schedule-dialog');
-  const click = (down, up = down) => {
-    dialog.listeners.pointerdown({ target: down.target ?? dialog, clientX: down.x, clientY: down.y });
-    dialog.listeners.click({ target: up.target ?? dialog, clientX: up.x, clientY: up.y });
-  };
-  click({ x: 300, y: 250 });                      // the window's own padding
-  click({ x: 300, y: 250, target: {} });          // the text inside
-  click({ x: 300, y: 250 }, { x: 20, y: 20 });    // a drag that started inside
+  const dialog = p.element('schedule-dialog'), inWindow = {};
+  const tap = (down, up = down) => { dialog.listeners.pointerdown({ target: down }); dialog.listeners.click({ target: up }); };
+  tap(inWindow);
+  tap(inWindow, dialog); // a drag that started in the window
   assert.equal(dialog.closed, 0);
-  click({ x: 20, y: 20 });
+  tap(dialog);
   assert.equal(dialog.closed, 1);
+
+  const other = page(); // a click that comes without a pointerdown closes too
+  other.element('schedule-dialog').listeners.click({ target: other.element('schedule-dialog') });
+  assert.equal(other.element('schedule-dialog').closed, 1);
 });
 
 test('a demonstration view shows a sample and calls no server', async () => {

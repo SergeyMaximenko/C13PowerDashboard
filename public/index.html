@@ -287,11 +287,13 @@
 
   </main>
   <dialog id="schedule-dialog" aria-labelledby="schedule-title">
-    <div class="dialog-heading">
-      <h2 id="schedule-title">Графік відключень на зараз</h2>
-      <button type="button" class="close-button" id="close-schedule" aria-label="Закрити графік" autofocus>×</button>
+    <div class="schedule-window">
+      <div class="dialog-heading">
+        <h2 id="schedule-title">Графік відключень на зараз</h2>
+        <button type="button" class="close-button" id="close-schedule" aria-label="Закрити графік" autofocus>×</button>
+      </div>
+      <div class="ind-body schedule-body" id="schedule-body" aria-live="polite"></div>
     </div>
-    <div class="ind-body schedule-body" id="schedule-body" aria-live="polite"></div>
   </dialog>
 
   <dialog id="install-help" aria-labelledby="install-help-title">
