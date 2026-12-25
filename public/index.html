@@ -43,7 +43,18 @@
       <div class="identity">
         <div class="brandmark" id="brandmark" data-state="unknown" aria-hidden="true">13<span>POWER</span></div>
         <div>
-          <h1 id="station-name">Чавдар 13</h1>
+          <div class="title-row">
+            <h1 id="station-name">Чавдар 13</h1>
+            <!-- New Year effect: a small spark appears right after the title and flies to the star of the tree
+                 (styles: "New Year tree"). -->
+            <span class="title-rail" aria-hidden="true">
+              <span class="x-flight">
+                <span class="x-fly x-trail2"><span class="x-arc"><span class="x-dot"></span></span></span>
+                <span class="x-fly x-trail1"><span class="x-arc"><span class="x-dot"></span></span></span>
+                <span class="x-fly"><span class="x-arc"><span class="x-dot"></span></span></span>
+              </span>
+            </span>
+          </div>
           <p class="subtitle">Електроживлення будинку</p>
         </div>
       </div>
@@ -51,8 +62,15 @@
       <svg class="xmas" id="xmas-tree" data-state="unknown" viewBox="0 0 120 144" aria-hidden="true">
         <defs>
           <radialGradient id="xmas-aura-fill"><stop class="x-aura-in" offset="0"/><stop class="x-aura-out" offset="1"/></radialGradient>
+          <radialGradient id="xmas-burst-fill"><stop class="x-burst-core" offset="0"/><stop class="x-burst-mid" offset=".3"/><stop class="x-burst-out" offset="1"/></radialGradient>
+          <path id="xmas-glint" d="M0-11Q2-2 11 0Q2 2 0 11Q-2 2-11 0Q-2-2 0-11Z"/>
         </defs>
         <ellipse class="x-aura" cx="60" cy="78" rx="66" ry="72" fill="url(#xmas-aura-fill)"/>
+        <g class="x-flash">
+          <g transform="translate(60 76)"><circle class="x-burst" r="78" fill="url(#xmas-burst-fill)"/></g>
+          <g transform="translate(60 76)"><circle class="x-ring" r="56"/></g>
+          <g transform="translate(60 76)"><circle class="x-ring x-ring2" r="56"/></g>
+        </g>
         <rect class="x-trunk" x="52" y="118" width="16" height="20" rx="3"/>
         <path class="x-tier3" d="M60 58 113 122Q100 117 91 126Q80 117 70 126Q60 118 50 126Q40 117 29 126Q20 117 7 122Z"/>
         <path class="x-tier2" d="M60 33 100 86Q88 81 81 89Q72 81 60 89Q48 81 39 89Q32 81 20 86Z"/>
@@ -72,7 +90,22 @@
           <g transform="translate(72.8 109.8)"><g class="x-lamp x2"><circle class="x-halo" r="11"/><circle class="x-bulb" r="5"/><circle class="x-spark" cx="-1.4" cy="-1.4" r="1.6"/></g></g>
           <g transform="translate(86.4 104)"><g class="x-lamp x3"><circle class="x-halo" r="11"/><circle class="x-bulb" r="5"/><circle class="x-spark" cx="-1.4" cy="-1.4" r="1.6"/></g></g>
         </g>
+        <g class="x-flash x-pop">
+          <path class="x-pop-glow" d="M48.6 43.7h0M59.5 45h0M69.9 41h0M39.7 75.7h0M52.7 78.1h0M65.2 76.4h0M77.2 70.5h0M29.6 108.8h0M44.4 112.2h0M58.8 112.5h0M72.8 109.8h0M86.4 104h0"/>
+          <path class="x-pop-core" d="M48.6 43.7h0M59.5 45h0M69.9 41h0M39.7 75.7h0M52.7 78.1h0M65.2 76.4h0M77.2 70.5h0M29.6 108.8h0M44.4 112.2h0M58.8 112.5h0M72.8 109.8h0M86.4 104h0"/>
+        </g>
+        <g class="x-flash" transform="translate(60 14)"><path class="x-flare" d="M0-38 3-4 36 0 3 4 0 38-3 4-36 0-3-4Z"/></g>
         <g transform="translate(60 14)"><g class="x-star"><circle class="x-halo" r="15"/><path d="M0-12 3.2-4.2 11.4-3.7 5.1 1.6 7.1 9.7 0 5.2-7.1 9.7-5.1 1.6-11.4-3.7-3.2-4.2Z"/></g></g>
+        <g class="x-flash">
+          <g transform="translate(-6 36)"><use class="x-glint" href="#xmas-glint"/></g>
+          <g transform="translate(124 28)"><use class="x-glint d1" href="#xmas-glint"/></g>
+          <g transform="translate(130 96)"><use class="x-glint" href="#xmas-glint"/></g>
+          <g transform="translate(-10 100)"><use class="x-glint d2" href="#xmas-glint"/></g>
+          <g transform="translate(22 -8)"><use class="x-glint d2" href="#xmas-glint"/></g>
+          <g transform="translate(102 -6) scale(.8)"><use class="x-glint d1" href="#xmas-glint"/></g>
+          <g transform="translate(6 138) scale(.7)"><use class="x-glint d1" href="#xmas-glint"/></g>
+          <g transform="translate(116 138) scale(.8)"><use class="x-glint d2" href="#xmas-glint"/></g>
+        </g>
       </svg>
       <div class="header-actions">
         <span class="source-pill" id="source-pill" hidden><span class="source-dot"></span><span id="source-text">Deye Cloud</span></span>
