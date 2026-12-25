@@ -278,13 +278,7 @@ function example(mode) {
     events: { appeared: { at: now - 3600000 }, disappeared: { at: now - 10800000 } } };
 }
 async function api() {
-  const query = typeof location !== 'undefined' ? new URLSearchParams(location.search) : new URLSearchParams();
-  // For testing: ?api=http://127.0.0.1:8787 reads from a Worker running on this computer (wrangler dev). Only localhost is allowed.
-  const local = query.get('api');
-  const apiUrl = local && /^http:\/\/(localhost|127\.0\.0\.1)(:\d{1,5})?$/.test(local) ? local
-    : document.querySelector('meta[name="dashboard-api"]')?.content?.trim();
-  if (!apiUrl) throw new Error('Не вказано адресу джерела даних.');
-  const source = new URL('/api/status', apiUrl);
+  const source = new URL('/api/status', apiBase());
   let response;
   try { response = await fetch(source, { cache: 'no-store', signal: AbortSignal.timeout(45000) }); }
   catch (error) {
@@ -294,6 +288,16 @@ async function api() {
   const data = await response.json();
   if (!data || !Number.isFinite(data.collectedAt)) throw new Error('Немає коректного часу вимірювання.');
   return data;
+}
+// Address of the Worker. For testing: ?api=http://127.0.0.1:8787 reads from a Worker running on this computer
+// (wrangler dev). Only localhost is allowed.
+function apiBase() {
+  const query = typeof location !== 'undefined' ? new URLSearchParams(location.search) : new URLSearchParams();
+  const local = query.get('api');
+  const apiUrl = local && /^http:\/\/(localhost|127\.0\.0\.1)(:\d{1,5})?$/.test(local) ? local
+    : document.querySelector('meta[name="dashboard-api"]')?.content?.trim();
+  if (!apiUrl) throw new Error('Не вказано адресу джерела даних.');
+  return apiUrl;
 }
 // Technical works: while <html data-maintenance> is set the page calls no server (see also load() in generator.js).
 async function refresh() {
@@ -363,3 +367,47 @@ document.addEventListener('visibilitychange', () => {
 const installHelp = $('install-help');
 $('open-install-help').addEventListener('click', () => installHelp.showModal());
 $('close-install-help').addEventListener('click', () => installHelp.close());
+
+// ---- The "Графік" button at the mains icon: the block "Запланові відключення" (the same one the tab "Паливо та ТО"
+// shows) in a window. It is requested only when the button is pressed; the Worker returns it already sanitized.
+const SCHEDULE_TITLE = /^запланові відключення/i;
+let scheduleRequest = 0;
+function scheduleView(indicators) {
+  const section = indicators?.sections?.find(item => SCHEDULE_TITLE.test(item.title));
+  // The C# application adds the block only when it can also estimate the fuel.
+  if (!section) return { html: '', message: 'Графік зараз недоступний.' };
+  return { html: section.html, message: '' };
+}
+function showSchedule(view) {
+  const body = $('schedule-body');
+  if (view.html) body.innerHTML = view.html; else body.textContent = view.message;
+}
+async function openSchedule() {
+  const request = ++scheduleRequest;
+  showSchedule({ html: '', message: 'Завантажуємо графік…' });
+  $('schedule-dialog').showModal();
+  // Demonstration views never call the server.
+  if (isExample()) return showSchedule(scheduleView({ sections: [{ title: 'Запланові відключення',
+    html: '🗓️ <b>Приклад (сьогодні)</b>\n🔴 08:00 - 12:00  <i>(4 год)</i>\n🔴 18:00 - 21:30  <i>(3 год 30 хв)</i>' }] }));
+  try {
+    const response = await fetch(new URL('/api/generator-report', apiBase()), { cache: 'no-store', signal: AbortSignal.timeout(45000) });
+    if (!response.ok) throw new Error('HTTP ' + response.status);
+    const data = await response.json();
+    if (request === scheduleRequest) showSchedule(scheduleView(data.indicators));
+  } catch {
+    if (request === scheduleRequest) showSchedule({ html: '', message: 'Не вдалося отримати графік. Перевірте інтернет і відкрийте ще раз.' });
+  }
+}
+$('open-schedule').addEventListener('click', openSchedule);
+$('close-schedule').addEventListener('click', () => $('schedule-dialog').close());
+// A click on the darkened page around the window closes it. The window's own padding also reports the dialog as the
+// target, so the pointer position decides; both the press and the release must be outside.
+let pressedOutside = false;
+function outsideSchedule(event) {
+  const dialog = $('schedule-dialog');
+  if (event.target !== dialog) return false;
+  const box = dialog.getBoundingClientRect();
+  return event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom;
+}
+$('schedule-dialog').addEventListener('pointerdown', event => { pressedOutside = outsideSchedule(event); });
+$('schedule-dialog').addEventListener('click', event => { if (pressedOutside && outsideSchedule(event)) $('schedule-dialog').close(); });

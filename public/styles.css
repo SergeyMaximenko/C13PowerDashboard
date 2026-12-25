@@ -574,3 +574,16 @@ dialog::backdrop { background: #14273e60; backdrop-filter: blur(5px); }
 .maintenance p { margin: 0; color: var(--muted); font-size: 17px; }
 html[data-maintenance] .maintenance { display: block; }
 html[data-maintenance] :is(.tabs, .pane, .report-note, .header-actions, .install-help-button) { display: none !important; }
+
+/* ---------- "Графік" button at the mains icon and its window ---------- */
+#grid-card .card-icon { position: relative; }
+/* Room for the button under the icon: the same in every card, so the titles stay in one line. On phones the icon
+   column already has the space. */
+@media (min-width: 761px) { .status-card .card-icon { margin-top: 8px; margin-bottom: 36px; } }
+.card-icon .schedule-open { position: absolute; left: 50%; top: calc(100% + 6px); transform: translateX(-50%); display: inline-flex; align-items: center; gap: 4px; padding: 4px 10px; border: 1px solid #cfdde8; border-radius: 20px; background: #fff; color: #38536b; font-size: 11px; font-weight: 700; line-height: 1.3; white-space: nowrap; box-shadow: 0 3px 10px #1c3c551f; }
+.card-icon .schedule-open:hover { border-color: #9fb8cc; }
+.card-icon .schedule-open svg { width: 13px; height: 13px; stroke-width: 2; animation: none; }
+#schedule-dialog .dialog-heading { align-items: center; }
+#schedule-title { font-size: 22px; }
+.schedule-body { margin-top: 16px; padding-left: 0; }
+@media (max-width: 350px) { .card-icon .schedule-open { padding: 3px 7px; font-size: 10px; } }

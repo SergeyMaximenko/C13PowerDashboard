@@ -31,6 +31,7 @@
     <symbol id="i-generator" viewBox="0 0 64 64">
       <rect x="5" y="20" width="48" height="28" rx="5"/><path d="M14 20v-5h20v5M30 26l-6 9h8l-5 9M42 27h6M42 32h6M42 37h6M11 48v5M47 48v5M53 30h4v8h-4"/>
     </symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></symbol>
     <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v6l4 2"/></symbol>
     <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M6 18a5 5 0 0 1-.5-10 7 7 0 0 1 13 1A4.5 4.5 0 0 1 18 18Z"/></symbol>
     <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 8a8 8 0 0 0-14-3L3 8m0-5v5h5M4 16a8 8 0 0 0 14 3l3-3m0 5v-5h-5"/></symbol>
@@ -110,6 +111,7 @@
               <g class="gw-sway gw-b"><path class="gw gw2" d="M10.8 37Q5 37 0 41M53.2 37Q59 37 64 41"/></g>
               <g class="gw-shake"><g transform="translate(4.8 4.8) scale(.85)"><use href="#i-grid"/></g></g>
             </svg>
+            <button type="button" class="schedule-open" id="open-schedule" aria-haspopup="dialog" aria-label="Графік відключень"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-calendar"/></svg><span>Графік</span></button>
           </div>
           <h2>Мережа на вході</h2>
           <p class="main-value" id="grid-value">Невідомо</p>
@@ -284,6 +286,14 @@
 
 
   </main>
+  <dialog id="schedule-dialog" aria-labelledby="schedule-title">
+    <div class="dialog-heading">
+      <h2 id="schedule-title">Графік відключень на зараз</h2>
+      <button type="button" class="close-button" id="close-schedule" aria-label="Закрити графік" autofocus>×</button>
+    </div>
+    <div class="ind-body schedule-body" id="schedule-body" aria-live="polite"></div>
+  </dialog>
+
   <dialog id="install-help" aria-labelledby="install-help-title">
     <div class="dialog-heading">
       <div><p class="eyebrow">ЗАВЖДИ ПІД РУКОЮ</p><h2 id="install-help-title">Додайте «Чавдар 13» на iPhone</h2></div>
