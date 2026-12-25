@@ -584,6 +584,8 @@ html[data-maintenance] :is(.tabs, .pane, .report-note, .header-actions, .install
 .card-icon .schedule-open:hover { border-color: #9fb8cc; }
 .card-icon .schedule-open svg { width: 13px; height: 13px; stroke-width: 2; animation: none; }
 #schedule-dialog .dialog-heading { align-items: center; }
+/* No blur behind this window: the page under it is full of running animations, and blurring them can flicker. */
+#schedule-dialog::backdrop { background: #14273e80; backdrop-filter: none; }
 #schedule-title { font-size: 22px; }
 .schedule-body { margin-top: 16px; padding-left: 0; }
 @media (max-width: 350px) { .card-icon .schedule-open { padding: 3px 7px; font-size: 10px; } }

@@ -13,7 +13,8 @@ const report = (at = NOW - 120000) => ({ indicators: { at, sections: [
 ] } });
 
 function page({ example = false, answer = () => Response.json(report()) } = {}) {
-  const elements = new Map(), calls = [];
+  const elements = new Map(), calls = [], timers = new Map();
+  let timerId = 0;
   const element = id => {
     if (!elements.has(id)) elements.set(id, { textContent: '', innerHTML: '', hidden: false, dataset: {}, listeners: {}, opened: 0,
       addEventListener(type, handler) { this.listeners[type] = handler; }, showModal() { this.opened++; },
@@ -26,9 +27,12 @@ function page({ example = false, answer = () => Response.json(report()) } = {}) 
     $: element, Date: Clock, URL, AbortSignal, STALE_AFTER_MS: 30 * 60000,
     clock: format({ hour: '2-digit', minute: '2-digit' }), date: format({ day: '2-digit', month: '2-digit' }),
     isExample: () => example, apiBase: () => 'https://c13.example.workers.dev',
+    setTimeout: (run, ms, ...args) => { timers.set(++timerId, () => run(...args)); return timerId; },
+    clearTimeout: id => timers.delete(id),
     fetch: async url => { calls.push(String(url)); return answer(); }
   });
-  return { element, calls, open: () => element('open-schedule').listeners.click() };
+  const elapse = () => { for (const [id, run] of [...timers]) { timers.delete(id); run(); } };
+  return { element, calls, timers, elapse, open: () => element('open-schedule').listeners.click() };
 }
 
 test('nothing is requested until the button is pressed; then the planned outages block is shown', async () => {
@@ -48,6 +52,25 @@ test('a missing block and a failed request get a plain message', async () => {
   const failed = page({ answer: () => new Response('no', { status: 503 }) });
   await failed.open();
   assert.match(failed.element('schedule-body').textContent, /^Не вдалося отримати графік/);
+});
+
+test('a quick answer opens the window with the text ready; a slow one shows "loading" first', async () => {
+  const quick = page();
+  await quick.open();
+  assert.equal(quick.element('schedule-dialog').opened, 1);
+  assert.equal(quick.timers.size, 0); // the "loading" note was cancelled: it never appears
+
+  let answer;
+  const slow = page({ answer: () => new Promise(resolve => { answer = resolve; }) });
+  const opening = slow.open();
+  assert.equal(slow.element('schedule-dialog').opened, 0);
+  slow.elapse();
+  assert.equal(slow.element('schedule-dialog').opened, 1);
+  assert.equal(slow.element('schedule-body').textContent, 'Завантажуємо графік…');
+  answer(Response.json(report()));
+  await opening;
+  assert.equal(slow.element('schedule-body').innerHTML, '🔴 11:30 - 21:30');
+  assert.equal(slow.element('schedule-dialog').opened, 1); // not opened a second time, even if it was closed meanwhile
 });
 
 test('a click outside the window closes it, a click inside does not', () => {

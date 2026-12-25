@@ -371,7 +371,8 @@ $('close-install-help').addEventListener('click', () => installHelp.close());
 // ---- The "Графік" button at the mains icon: the block "Запланові відключення" (the same one the tab "Паливо та ТО"
 // shows) in a window. It is requested only when the button is pressed; the Worker returns it already sanitized.
 const SCHEDULE_TITLE = /^запланові відключення/i;
-let scheduleRequest = 0;
+const SCHEDULE_WAIT_MS = 500;
+let scheduleRequest = 0, scheduleTimer = 0;
 function scheduleView(indicators) {
   const section = indicators?.sections?.find(item => SCHEDULE_TITLE.test(item.title));
   // The C# application adds the block only when it can also estimate the fuel.
@@ -384,18 +385,27 @@ function showSchedule(view) {
 }
 async function openSchedule() {
   const request = ++scheduleRequest;
-  showSchedule({ html: '', message: 'Завантажуємо графік…' });
-  $('schedule-dialog').showModal();
+  clearTimeout(scheduleTimer);
+  let opened = false;
+  // The window opens with its text ready, so that it does not jump in front of the reader. Only a slow answer gets the
+  // "loading" note first. A window the reader has already closed is not opened again.
+  const show = view => {
+    if (request !== scheduleRequest) return;
+    clearTimeout(scheduleTimer);
+    showSchedule(view);
+    if (!opened) { opened = true; $('schedule-dialog').showModal(); }
+  };
   // Demonstration views never call the server.
-  if (isExample()) return showSchedule(scheduleView({ sections: [{ title: 'Запланові відключення',
+  if (isExample()) return show(scheduleView({ sections: [{ title: 'Запланові відключення',
     html: '🗓️ <b>Приклад (сьогодні)</b>\n🔴 08:00 - 12:00  <i>(4 год)</i>\n🔴 18:00 - 21:30  <i>(3 год 30 хв)</i>' }] }));
+  scheduleTimer = setTimeout(show, SCHEDULE_WAIT_MS, { html: '', message: 'Завантажуємо графік…' });
   try {
     const response = await fetch(new URL('/api/generator-report', apiBase()), { cache: 'no-store', signal: AbortSignal.timeout(45000) });
     if (!response.ok) throw new Error('HTTP ' + response.status);
     const data = await response.json();
-    if (request === scheduleRequest) showSchedule(scheduleView(data.indicators));
+    show(scheduleView(data.indicators));
   } catch {
-    if (request === scheduleRequest) showSchedule({ html: '', message: 'Не вдалося отримати графік. Перевірте інтернет і відкрийте ще раз.' });
+    show({ html: '', message: 'Не вдалося отримати графік. Перевірте інтернет і відкрийте ще раз.' });
   }
 }
 $('open-schedule').addEventListener('click', openSchedule);
