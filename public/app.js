@@ -218,15 +218,15 @@ function render(data, example = false) {
   $('output-detail').hidden = operation === 'off' || (!sourceLine && output === 'on' && data.loadWatts != null);
   $('output-detail').textContent = sourceLine || (output === 'on' ? 'Напруга на виході є' : output === 'off' ? 'Напруги на виході немає' :
     output === 'unstable' ? 'Показники напруги нестабільні' : 'Недостатньо актуальних показників');
-  // Amber while the battery is discharging (red below 20%, as a warning); green otherwise.
-  $('battery-card').dataset.state = soc == null ? 'unknown' : soc <= 20 ? 'off' :
-    (soc <= 40 || (!stale && data.batteryMode === 'discharging')) ? 'unstable' : 'on';
+  // Discharge takes priority even when the last reading is still 100%.
+  const charging = !stale && data.batteryMode === 'charging', discharging = !stale && data.batteryMode === 'discharging';
+  $('battery-card').dataset.state = discharging ? 'unstable' : (charging || soc === 100) ? 'on' :
+    soc == null ? 'unknown' : soc <= 20 ? 'off' : soc <= 40 ? 'unstable' : 'on';
   $('soc-value').textContent = soc == null ? '—' : decimal.format(soc);
   $('soc-percent').hidden = soc == null;
   $('battery-progress').hidden = soc == null;
   $('battery-progress').value = soc ?? 0;
   // Battery character replaces the static icon while charging (happy) or discharging (sleepy).
-  const charging = !stale && data.batteryMode === 'charging', discharging = !stale && data.batteryMode === 'discharging';
   setHidden($('battery-icon'), charging || discharging);
   setHidden($('battery-mascot'), !(charging || discharging));
   setHidden($('mascot-charging'), !charging);
