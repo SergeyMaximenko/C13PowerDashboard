@@ -325,7 +325,10 @@
       <section class="panel map-panel" aria-labelledby="map-title">
         <div class="panel-head">
           <h2 id="map-title">Карта відключень в режимі реального часу</h2>
-          <a class="map-open" href="https://svitlobot.in.ua/map?lat=50.3925&amp;lng=30.6255&amp;zoom=15" target="_blank" rel="noopener">Відкрити окремо ↗</a>
+          <div class="map-actions">
+            <button type="button" class="map-full" id="map-full" aria-pressed="false">⤢ На весь екран</button>
+            <a class="map-open" href="https://svitlobot.in.ua/map?lat=50.3925&amp;lng=30.6255&amp;zoom=15" target="_blank" rel="noopener">Відкрити окремо ↗</a>
+          </div>
         </div>
         <iframe class="map-frame" id="outage-map" title="Карта відключень СвітлоБота" allow="geolocation"
           data-src="https://svitlobot.in.ua/map?lat=50.3925&amp;lng=30.6255&amp;zoom=15"></iframe>

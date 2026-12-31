@@ -230,6 +230,27 @@ const reload = () => load($('from').value, $('to').value);
 let loadedPeriod = '';
 function syncApply() { $('apply').hidden = $('from').value + '|' + $('to').value === loadedPeriod; }
 
+// ---------- The map on the whole screen ----------
+
+// Only classes change, so the frame is not reloaded. The "back" button of the phone and Esc close the full screen too.
+function setMapFull(on) {
+  document.querySelector('.map-panel').classList.toggle('is-full', on);
+  document.documentElement.classList.toggle('map-full-open', on);
+  $('map-full').textContent = on ? '✕ Закрити' : '⤢ На весь екран';
+  $('map-full').setAttribute('aria-pressed', String(on));
+}
+const mapIsFull = () => $('map-full').getAttribute('aria-pressed') === 'true';
+function openMapFull() {
+  if (mapIsFull()) return;
+  history.pushState({ mapFull: true }, '');
+  setMapFull(true);
+}
+function startMapFull() {
+  $('map-full').addEventListener('click', () => (mapIsFull() ? history.back() : openMapFull()));
+  window.addEventListener('popstate', () => { if (mapIsFull()) setMapFull(false); });
+  document.addEventListener('keydown', event => { if (event.key === 'Escape' && mapIsFull()) history.back(); });
+}
+
 // ---------- Tabs ----------
 
 function tabFromHash() {
@@ -264,7 +285,11 @@ function start() {
   $('days').replaceChildren(...skeletonRows(2));
   $('apply').hidden = true;
 
-  for (const button of document.querySelectorAll('[data-tab]')) button.addEventListener('click', () => showTab(button.dataset.tab));
+  // A press on the tab "Карта" opens the map on the whole screen at once; "Закрити" leaves the tab with the usual map.
+  for (const button of document.querySelectorAll('[data-tab]')) button.addEventListener('click', () => {
+    showTab(button.dataset.tab);
+    if (button.dataset.tab === 'map') openMapFull();
+  });
   // The link on the generator card (#fuel) and the browser's back button change the address: follow it.
   window.addEventListener('hashchange', () => showTab(tabFromHash(), false));
 
@@ -279,6 +304,7 @@ function start() {
   // The refresh button of the page header reloads the report when one of its tabs is open (the state is refreshed by app.js).
   $('refresh').addEventListener('click', () => { if (isReportTab(tab)) reload(); });
 
+  startMapFull();
   showTab(tabFromHash(), false);
 }
 start();
