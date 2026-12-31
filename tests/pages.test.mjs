@@ -88,3 +88,32 @@ test('the page reads from a local Worker only for localhost and ignores foreign 
   const missing = await browserApi('');
   await assert.rejects(missing.api(), /адресу джерела/);
 });
+
+test('the map is loaded on demand and recreated after closing in WebKit', async () => {
+  const source = await readFile(new URL('../public/generator.js', import.meta.url), 'utf8');
+  const html = await readFile(new URL('../public/index.html', import.meta.url), 'utf8');
+  assert.match(html, /<template id="map-template">\s*<iframe[^>]+src="https:\/\/svitlobot\.in\.ua\/map/);
+  const nodes = {
+    'report-note': {},
+    'map-template': {
+      content: { cloneNode: () => ({ remove() { delete nodes['outage-map']; } }) },
+      after(frame) { nodes['outage-map'] = frame; }
+    }
+  };
+  const context = {
+    $: id => nodes[id], isReportTab: () => false,
+    document: { querySelectorAll: () => [], documentElement: {classList: {toggle() {}}} }
+  };
+  const apply = vm.runInNewContext(source.slice(source.indexOf('function applyTab('), source.indexOf('function showTab(')) + '; applyTab;', context);
+  context.tab = 'map';
+  apply();
+  const first = nodes['outage-map'];
+  first.src = 'about:blank';
+  context.tab = 'state';
+  apply();
+  assert.equal(nodes['outage-map'], undefined);
+  context.tab = 'map';
+  apply();
+  assert.ok(nodes['outage-map']);
+  assert.notEqual(nodes['outage-map'], first);
+});

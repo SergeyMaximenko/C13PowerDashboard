@@ -252,9 +252,14 @@ function applyTab() {
   for (const pane of document.querySelectorAll('[data-pane]')) pane.hidden = pane.dataset.pane !== tab;
   $('report-note').hidden = !isReportTab(tab) || !$('report-note').dataset.has;
   document.documentElement.classList.toggle('map-open-now', tab === 'map'); // the page under the map does not scroll
-  // The map is a foreign page with a robot check: load it only when somebody opens its tab.
+  // WebKit may restore a hidden iframe to about:blank when going back.
   const map = $('outage-map');
-  if (tab === 'map' && !map.getAttribute('src')) map.src = map.dataset.src;
+  if (tab !== 'map') {
+    map?.remove();
+  } else if (!map) {
+    const template = $('map-template');
+    template.after(template.content.cloneNode(true));
+  }
 }
 function showTab(name, updateAddress = true) {
   const from = tab;
