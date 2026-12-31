@@ -129,10 +129,10 @@ main.dashboard.app-pinned { padding-top: calc(var(--header-height, 0px) + 6px); 
    (right: gap + half a tree). */
 .title-row { display: flex; }
 .holiday-title { position: relative; }
-.title-hat { position: absolute; pointer-events: none; width: 36px; height: auto; right: -9px; top: -13px; stroke: none; }
+.title-hat { position: absolute; pointer-events: none; width: 36px; height: auto; right: -11px; top: -13px; stroke: none; }
 @media (max-width: 760px) {
   .top-fixed .identity > div { margin-top: 0; }
-  .title-hat { width: 30px; right: -9px; top: -10px; }
+  .title-hat { width: 30px; right: -11px; top: -10px; }
 }
 @media (min-width: 351px) and (max-width: 374px) {
   .top-fixed .identity { gap: 9px; }
