@@ -7,7 +7,8 @@
   <meta name="theme-color" content="#f3f7fa">
   <meta name="description" content="Електроживлення Чавдар 13: мережа, вихід інвертора та заряд батареї.">
   <title>Чавдар 13 · Електроживлення</title>
-  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./apple-touch-icon.png" type="image/png" sizes="180x180">
   <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
   <link rel="stylesheet" href="./styles.css">
   <script>
@@ -129,6 +130,35 @@
 
 
     <div class="pane" data-pane="state">
+      <!-- Change data-release for each announcement. Optionally set data-until to an ISO date/time with offset. -->
+      <section class="release" id="release" data-release="2026-12-pwa" aria-labelledby="release-heading" hidden>
+        <div class="release-body">
+          <div class="release-copy">
+            <div class="release-label">
+              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M10 4c1 5 2 7 8 8-6 1-7 3-8 9-1-6-2-8-8-9 6-1 7-3 8-8Z"/><path d="M19 2v6m-3-3h6"/></svg>
+              Що нового
+            </div>
+            <h2 id="release-heading" tabindex="-1">«Чавдар 13» на iPhone та Android</h2>
+          </div>
+          <div class="release-icons">
+            <div><span class="release-old" aria-hidden="true">Ч</span>Було</div>
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></svg>
+            <div><img src="./apple-touch-icon.png" width="64" height="64" alt="Будинок із номером 13 і жовтою блискавкою">Стало</div>
+          </div>
+          <div class="release-details">
+            <p>Тепер застосунок «Чавдар 13» можна додати на робочий стіл телефону з власною піктограмою.</p>
+            <ol>
+              <li>Якщо на робочому столі вже є старий ярлик «Чавдар 13», видаліть його.</li>
+              <li>Відкрийте інструкцію нижче, виберіть iPhone або Android і додайте застосунок за підказками.</li>
+            </ol>
+            <button type="button" id="release-help" aria-haspopup="dialog" aria-controls="install-help">Відкрити інструкцію
+              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg>
+            </button>
+          </div>
+          <button type="button" id="release-ack">Я ознайомився</button>
+        </div>
+      </section>
+
       <section class="freshness" aria-label="Час даних">
         <div class="freshness-time"><svg><use href="#i-clock"/></svg><strong id="data-time">Очікуємо дані</strong><span id="data-elapsed" title="Час, що минув від вимірювання Deye" hidden></span></div>
         <div class="freshness-note"><svg><use href="#i-cloud"/></svg><span class="note-text">Хмарні дані надходять із затримкою близько 3 хв</span><span class="loading-dots" aria-hidden="true"><i></i><i></i><i></i></span></div>
@@ -278,7 +308,13 @@
         </select>
       </label>
     </footer>
-    <button type="button" class="install-help-button" id="open-install-help" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M10 5h4M11 19h2"/></svg><span>Як додати на робочий стіл iPhone</span></button>
+    <div class="dashboard-help">
+      <button type="button" class="install-help-button" id="reopen-release" aria-controls="release" hidden>
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M10 4c1 5 2 7 8 8-6 1-7 3-8 9-1-6-2-8-8-9 6-1 7-3 8-8Z"/><path d="M19 2v6m-3-3h6"/></svg>
+        Що нового
+      </button>
+      <button type="button" class="install-help-button" id="open-install-help" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M10 5h4M11 19h2"/></svg><span>Як додати на робочий стіл телефону</span></button>
+    </div>
     </div>
 
     <p class="report-note" id="report-note" role="status" hidden></p>
@@ -332,9 +368,16 @@
 
   <dialog id="install-help" aria-labelledby="install-help-title">
     <div class="dialog-heading">
-      <div><p class="eyebrow">ЗАВЖДИ ПІД РУКОЮ</p><h2 id="install-help-title">Додайте «Чавдар 13» на iPhone</h2></div>
+      <div><p class="eyebrow">ЗАВЖДИ ПІД РУКОЮ</p><h2 id="install-help-title">Додайте «Чавдар 13» на робочий стіл телефону</h2></div>
       <button class="close-button" id="close-install-help" aria-label="Закрити інструкцію" autofocus>×</button>
     </div>
+    <label class="install-platform">Ваш телефон
+      <select id="install-platform" autocomplete="off">
+        <option value="iphone" selected>iPhone</option>
+        <option value="android">Android</option>
+      </select>
+    </label>
+    <div id="install-iphone">
     <p class="dialog-intro">Відкрийте <a href="https://sergeymaximenko.github.io/C13PowerDashboard/" target="_blank" rel="noopener">дашборд у Safari</a>. Потім натисніть виділені кнопки.</p>
     <ol class="install-steps">
       <li>
@@ -363,7 +406,36 @@
       </li>
     </ol>
     <p class="install-finish"><strong>Завершення:</strong> залиште назву «Чавдар 13» і натисніть <strong>«Додати»</strong>. Якщо є перемикач «Відкривати як вебзастосунок», увімкніть його.</p>
-    <p class="secondary">На початковому екрані з’явиться значок дашборда. Для свіжих показників потрібен інтернет.</p>
+    </div>
+    <div id="install-android" hidden>
+      <p class="dialog-intro">Відкрийте <a href="https://sergeymaximenko.github.io/C13PowerDashboard/" target="_blank" rel="noopener">дашборд «Чавдар 13»</a> у Google Chrome.</p>
+      <ol class="install-steps">
+        <li>
+          <h3><span>1</span> Відкрийте меню</h3>
+          <p>Натисніть три крапки <strong>⋮</strong> праворуч від адресного рядка Chrome.</p>
+          <figure class="install-shot android-shot-1">
+            <img loading="lazy" src="./android-step-1.png" width="720" height="1600" alt="Меню Chrome праворуч угорі, виділено рамкою.">
+          </figure>
+        </li>
+        <li>
+          <h3><span>2</span> Виберіть установлення</h3>
+          <p>Виберіть «Додати на головний екран». Якщо з’явиться вибір, натисніть «Установити додаток».</p>
+          <figure class="install-shot android-shot-2">
+            <img loading="lazy" src="./android-step-2.png" width="720" height="1600" alt="Пункт «Додати на головний екран» у меню Chrome, виділено рамкою.">
+          </figure>
+        </li>
+        <li>
+          <h3><span>3</span> Додайте на екран</h3>
+          <p>Перевірте назву «Чавдар 13» і натисніть «Установити».</p>
+          <figure class="install-shot android-shot-3">
+            <img loading="lazy" src="./android-step-3.png?v=3" width="720" height="1600" alt="Кнопка «Установити» під назвою «Чавдар 13», виділено рамкою.">
+            <figcaption>sergeymaximenko.github.io/C13PowerDashboard/</figcaption>
+          </figure>
+        </li>
+      </ol>
+      <p class="install-finish">Якщо доступна лише опція <strong>«Створити ярлик»</strong>, натисніть її, а потім «Додати». На такому ярлику буде значок Chrome.</p>
+    </div>
+    <p class="secondary">Для оновлення показників потрібен інтернет.</p>
   </dialog>
 </body>
 </html>

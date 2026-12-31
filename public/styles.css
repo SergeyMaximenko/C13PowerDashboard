@@ -466,8 +466,9 @@ dialog::backdrop { background: #14273e60; backdrop-filter: blur(5px); }
 
 
 
+.dashboard-help { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
 .install-help-button {
-  margin-top: 18px; border: 1px solid #cadce7; border-radius: 11px;
+  border: 1px solid #cadce7; border-radius: 11px;
   padding: 11px 16px; min-height: 44px; color: #285c7e; background: #ffffffb3;
   font-size: 14px; font-weight: 600;
 }
@@ -475,6 +476,22 @@ dialog::backdrop { background: #14273e60; backdrop-filter: blur(5px); }
 #install-help { width: min(1020px, calc(100% - 28px)); padding: 28px; }
 #install-help .dialog-heading h2 { font-size: clamp(22px, 3vw, 28px); }
 #install-help a { color: #176a62; text-underline-offset: 3px; }
+.install-platform { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin: 18px 0; font-size: 15px; font-weight: 600; }
+.install-platform select { font: inherit; font-size: 16px; min-height: 44px; min-width: 145px; padding: 8px 14px; color: #176a62; background: #f5faf8; border: 1px solid #adcec6; border-radius: 10px; }
+#install-android li { display: flex; flex-direction: column; padding: 16px; border: 1px solid #dce5ed; border-radius: 14px; }
+#install-android li p { font-size: 15px; }
+#install-android .install-shot { aspect-ratio: 720 / 480; margin-top: auto; }
+#install-android .install-shot img { position: absolute; top: var(--offset); }
+#install-android .install-shot::after { content: ""; position: absolute; inset: var(--highlight); border: 3px solid #e64237; border-radius: 9px; }
+.android-shot-1 { --offset: -23%; --highlight: 7% 1% 74% 86%; }
+.android-shot-2 { --offset: -218%; --highlight: 56% 2% 23% 32%; }
+.android-shot-3 { container-type: inline-size; }
+.android-shot-3 figcaption {
+  position: absolute; left: 22%; top: 49%; width: 74%; height: 9%;
+  display: flex; align-items: center; white-space: nowrap;
+  color: #40434b; background: #faf8ff; font: 3.18cqw Arial, sans-serif;
+}
+.android-shot-3 { --offset: -134%; --highlight: 65% 5% 16% 68%; }
 .install-steps { list-style: none; padding: 0; margin: 24px 0; display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 22px; }
 .install-steps li { min-width: 0; }
 .install-steps h3 { display: flex; align-items: center; gap: 9px; margin: 0; font-size: 16px; line-height: 1.4; }
@@ -625,6 +642,47 @@ dialog::backdrop { background: #14273e60; backdrop-filter: blur(5px); }
 @media (max-width: 480px) {
   .session { grid-template-columns: 1fr auto auto; }
   .s-bar { grid-column: 1 / -1; order: 5; }
+}
+
+/* One-time update on the status tab. Keep the notice outside the sticky header. */
+.release { overflow: hidden; }
+.release-body {
+  display: grid; grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-areas: "icons copy ack" "icons details ack"; gap: 6px 30px;
+  margin: 6px 0 20px; padding: 21px 26px 18px;
+  background: linear-gradient(110deg, #e4f1ff, #f6fbff 58%, #ecf5ff);
+  border: 1px solid #c3dcf3; border-radius: 22px;
+}
+.release-copy { grid-area: copy; }
+.release-label { display: flex; align-items: center; gap: 6px; margin-bottom: 5px; font-size: 13px; font-weight: 700; color: #1b609e; }
+.release-label svg { width: 18px; height: 18px; }
+.release-copy h2 { font-size: 20px; line-height: 1.26; }
+.release-icons { grid-area: icons; display: flex; align-items: center; align-self: center; gap: 15px; }
+.release-icons div { display: grid; justify-items: center; gap: 7px; color: #516a82; font-size: 13px; font-weight: 600; }
+.release-icons svg { margin-bottom: 23px; color: #6887a7; }
+.release-icons img, .release-old { width: 64px; height: 64px; border-radius: 15px; box-shadow: 0 3px 8px #1536511a; }
+.release-old { display: grid; place-items: center; font-size: 37px; color: white; background: #89919b; }
+.release-details { grid-area: details; font-size: 15px; line-height: 1.45; color: #3b536a; }
+.release-details p, .release-details ol { margin: 0; max-width: 74ch; }
+.release-details ol { margin-top: 10px; padding-left: 1.45em; }
+.release-details li + li { margin-top: 5px; }
+.release-details li::marker { font-weight: 700; color: #175687; }
+#release-help { display: inline-flex; align-items: center; text-align: left; gap: 4px; border: 0; background: none; padding: 9px 0 6px; color: #155d9f; font-weight: 650; font-size: 14px; }
+#release-help:hover { text-decoration: underline; }
+#release-help svg { width: 15px; height: 15px; stroke-width: 2.3; }
+#release-ack { grid-area: ack; align-self: center; min-height: 44px; padding: 11px 21px; border: none; border-radius: 24px; font-size: 15px; font-weight: 650; color: white; background: #16374b; }
+#release-ack:hover { background: #225572; }
+@media (max-width: 960px) {
+  .release-body { grid-template-columns: auto minmax(0, 1fr); grid-template-areas: "icons copy" "icons details" "icons ack"; column-gap: 24px; }
+  #release-ack { justify-self: start; }
+}
+@media (max-width: 640px) {
+  .release-body { grid-template-columns: 1fr; grid-template-areas: "copy" "icons" "details" "ack"; padding: 16px 18px 18px; gap: 10px; margin: 3px 0 16px; border-radius: 19px; }
+  .release-copy h2 { font-size: 19px; }
+  .release-icons { justify-content: center; gap: 21px; margin-top: 2px; }
+  .release-details { font-size: 14px; }
+  #release-help { min-height: 42px; }
+  #release-ack { justify-self: stretch; }
 }
 
 /* Technical works: <html data-maintenance> shows only the message. To bring the page back, remove that attribute from index.html. */

@@ -364,9 +364,68 @@ document.addEventListener('visibilitychange', () => {
 });
 
 
+if ('serviceWorker' in navigator && window.isSecureContext) {
+  navigator.serviceWorker.register('./sw.js').catch(error => console.warn('Ч13 PWA', error));
+}
+
 const installHelp = $('install-help');
-$('open-install-help').addEventListener('click', () => installHelp.showModal());
+const installPlatform = $('install-platform');
+function showInstallSteps() {
+  $('install-iphone').hidden = installPlatform.value !== 'iphone';
+  $('install-android').hidden = installPlatform.value !== 'android';
+}
+function openInstallHelp() {
+  installPlatform.value = 'iphone';
+  showInstallSteps();
+  installHelp.showModal();
+  installHelp.scrollTop = 0;
+}
+installPlatform.addEventListener('change', showInstallSteps);
+$('open-install-help').addEventListener('click', openInstallHelp);
 $('close-install-help').addEventListener('click', () => installHelp.close());
+
+// The announcement ID belongs to the message, independent of asset versions.
+function initRelease() {
+  const panel = $('release');
+  if (!panel || document.documentElement.hasAttribute('data-maintenance')) return;
+  const { release, until } = panel.dataset;
+  if (!release || (until && Date.now() >= Date.parse(until))) return;
+  const key = 'c13.lastReadRelease';
+  const reopen = $('reopen-release');
+  const ack = $('release-ack');
+  let read = false;
+  try {
+    read = localStorage.getItem(key) === release;
+  } catch { /* Storage can be disabled. Keep the dashboard usable. */ }
+  panel.hidden = read;
+  reopen.hidden = !read;
+  reopen.addEventListener('click', () => {
+    reopen.hidden = true;
+    panel.hidden = false;
+    $('release-heading').focus({ preventScroll: true });
+    const header = document.querySelector('.top-fixed');
+    window.scrollBy(0, panel.getBoundingClientRect().top - (header?.offsetHeight ?? 0) - 8);
+  });
+  const help = $('release-help');
+  if (help) help.addEventListener('click', openInstallHelp);
+  ack.addEventListener('click', () => {
+    if (ack.disabled) return;
+    ack.disabled = true;
+    try { localStorage.setItem(key, release); } catch { /* Dismiss for this visit. */ }
+    const hide = () => {
+      panel.hidden = true;
+      reopen.hidden = false;
+      ack.disabled = false;
+    };
+    if (!panel.animate || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return hide();
+    const effect = panel.animate([
+      { height: panel.offsetHeight + 'px', opacity: 1 },
+      { height: '0px', opacity: 0 }
+    ], { duration: 230, easing: 'ease-out' });
+    effect.onfinish = effect.oncancel = hide;
+  });
+}
+initRelease();
 
 // ---- The "Графік" button at the mains icon: the block "Запланові відключення" (the same one the tab "Паливо та ТО"
 // shows) in a window. It is requested only when the button is pressed; the Worker returns it already sanitized.
