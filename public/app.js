@@ -364,6 +364,43 @@ document.addEventListener('visibilitychange', () => {
 });
 
 
+// A home-screen app may resume the previous document without navigating.
+function watchBuild() {
+  const current = document.querySelector('meta[name="c13-build"]')?.content;
+  if (!current) return;
+  const key = '_c13build';
+  const initial = new URL(location.href);
+  const attempted = initial.searchParams.get(key);
+  if (attempted) {
+    initial.searchParams.delete(key);
+    history.replaceState(history.state, '', initial);
+  }
+  let checking = false;
+  async function check() {
+    if (checking || document.hidden || !navigator.onLine) return;
+    checking = true;
+    try {
+      const response = await fetch('./version.txt?t=' + Date.now(), {
+        cache: 'no-store', signal: AbortSignal.timeout(8000)
+      });
+      if (!response.ok) return;
+      const latest = (await response.text()).trim();
+      if (!/^[a-f0-9]{16}$/.test(latest) || latest === current || document.hidden) return;
+      const next = new URL(location.href);
+      next.searchParams.set(key, latest);
+      location.replace(next.href);
+    } catch { /* Keep the current view when the connection is unavailable. */ }
+    finally { checking = false; }
+  }
+  document.addEventListener('visibilitychange', check);
+  window.addEventListener('pageshow', event => { if (event.persisted) check(); });
+  window.addEventListener('online', check);
+  $('refresh').addEventListener('click', check);
+  // Avoid a reload loop if the host is still serving the previous release.
+  if (!attempted) check();
+}
+watchBuild();
+
 if ('serviceWorker' in navigator && window.isSecureContext) {
   navigator.serviceWorker.register('./sw.js').catch(error => console.warn('Ч13 PWA', error));
 }

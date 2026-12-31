@@ -28,9 +28,12 @@ test('Pages artifact has relative assets, versioned script and styles, and no se
     assert.ok(html.includes('src="./app.js?v=' + scriptHash + '"'));
     const styleHash = createHash('sha256').update(await readFile(new URL('../public/styles.css', import.meta.url))).digest('hex').slice(0, 16);
     assert.ok(html.includes('href="./styles.css?v=' + styleHash + '"'));
-    assert.deepEqual((await readdir(directory)).sort(), ['.nojekyll', 'app.js', 'apple-touch-icon.png', 'favicon.svg', 'manifest.webmanifest', 'sw.js', 'icon-192.png', 'icon-512.png', 'icon-maskable.png', 'index.html', 'styles.css', 'iphone-step-1.png', 'iphone-step-2.png', 'iphone-step-3.png', 'android-step-1.png', 'android-step-2.png', 'android-step-3.png',
+    assert.deepEqual((await readdir(directory)).sort(), ['.nojekyll', 'app.js', 'apple-touch-icon.png', 'favicon.svg', 'manifest.webmanifest', 'version.txt', 'sw.js', 'icon-192.png', 'icon-512.png', 'icon-maskable.png', 'index.html', 'styles.css', 'iphone-step-1.png', 'iphone-step-2.png', 'iphone-step-3.png', 'android-step-1.png', 'android-step-2.png', 'android-step-3.png',
       'generator.js', 'generator-lib.js'].sort());
     assert.ok(html.includes('<link rel="manifest" href="./manifest.webmanifest">'));
+    const build = await readFile(path.join(directory, 'version.txt'), 'utf8');
+    assert.match(build, /^[a-f0-9]{16}$/);
+    assert.ok(html.includes('<meta name="c13-build" content="' + build + '">'));
     const manifest = JSON.parse(await readFile(path.join(directory, 'manifest.webmanifest'), 'utf8'));
     assert.equal(manifest.display, 'standalone');
     for (const key of ['id', 'scope', 'start_url']) assert.equal(manifest[key], './');

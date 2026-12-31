@@ -23,6 +23,9 @@ export async function buildPages(directory = path.join(root, 'dist')) {
     html = html.replace('./' + asset + '"', './' + asset + '?v=' + version(await readFile(pub(asset))) + '"');
   }
   html = html.replace('./generator.js"', './generator.js?v=' + version(tabsScript) + '"');
+  const build = version(html);
+  html = html.replace('</head>', '  <meta name="c13-build" content="' + build + '">\n</head>');
+  await writeFile(path.join(directory, 'version.txt'), build);
   await writeFile(path.join(directory, 'index.html'), html);
 
   for (const name of ['app.js', 'styles.css', 'generator-lib.js', 'apple-touch-icon.png', 'favicon.svg', 'manifest.webmanifest', 'sw.js', 'icon-192.png', 'icon-512.png', 'icon-maskable.png', 'iphone-step-1.png', 'iphone-step-2.png', 'iphone-step-3.png', 'android-step-1.png', 'android-step-2.png', 'android-step-3.png'])
