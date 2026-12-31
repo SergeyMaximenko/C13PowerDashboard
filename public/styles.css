@@ -181,6 +181,23 @@ main.dashboard.app-pinned { padding-top: calc(var(--header-height, 0px) + 6px); 
   .x-flight { right: -22px; top: 60%; }
   .x-arc { height: 18px; }
 }
+.holiday-year { width: 104px; height: auto; stroke: none; }
+.year-hat { filter: drop-shadow(0 2px 2px #17384c38); }
+@media (max-width: 760px) {
+  .holiday-year { width: clamp(58px, 19vw, 88px); }
+  .top-fixed .header { gap: 5px; }
+  .x-flight { right: -29px; }
+}
+@media (max-width: 480px) {
+  .top-fixed .header { gap: 4px; min-height: 58px; }
+  .top-fixed .identity { gap: 7px; }
+  .top-fixed .brandmark { width: min(11vw, 48px); height: min(14vw, 58px); font-size: min(6.5vw, 28px); }
+  .top-fixed .identity h1 { font-size: min(6.8vw, 30px); }
+  .top-fixed .subtitle { font-size: min(2.86vw, 13.5px); letter-spacing: -.02em; }
+  .holiday-year { width: 17vw; }
+  .xmas { width: 9.5vw; height: 11.4vw; }
+  .x-flight { right: calc(-4.75vw - 4px); }
+}
 .eyebrow { margin: 0 0 7px; font-size: 10px; letter-spacing: 2.4px; font-weight: 700; color: #70869a; }
 h1 { font-size: clamp(27px, 3.4vw, 42px); line-height: 1.14; letter-spacing: -1.5px; margin: 0; font-weight: 750; overflow-wrap: anywhere; }
 .subtitle { margin: 7px 0 0; color: var(--muted); font-size: 17px; }

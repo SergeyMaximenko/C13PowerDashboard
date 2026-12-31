@@ -109,6 +109,31 @@
           <g transform="translate(116 138) scale(.8)"><use class="x-glint d2" href="#xmas-glint"/></g>
         </g>
       </svg>
+      <svg class="holiday-year" viewBox="0 0 160 94" role="img" aria-label="2027">
+        <defs>
+          <linearGradient id="year-ink" x2="0" y2="1">
+            <stop stop-color="#26ab83"/><stop offset="1" stop-color="#11634f"/>
+          </linearGradient>
+          <linearGradient id="hat-red" x2=".8" y2=".7">
+            <stop stop-color="#ff6960"/><stop offset=".6" stop-color="#e52a38"/><stop offset="1" stop-color="#ab122b"/>
+          </linearGradient>
+          <path id="year-two" d="M2 43Q3 30 18 30C36 30 38 47 26 56L16 64H34V74H2V66L19 51C27 44 22 38 17 40Q13 40 12 45Z"/>
+        </defs>
+        <g fill="url(#year-ink)">
+          <use href="#year-two"/>
+          <path fill-rule="evenodd" d="M54 30C77 30 77 75 54 75S31 30 54 30M54 40C46 40 46 65 54 65S62 40 54 40"/>
+          <use href="#year-two" x="72"/>
+          <path d="M109 30H140V38L123 74H111L128 40H109Z"/>
+        </g>
+        <g class="year-hat">
+          <path fill="url(#hat-red)" d="M108 31Q116 0 135 4Q151 5 153 39L148 40Q145 27 138 24L136 35Z"/>
+          <path fill="#ff8e7a" d="M114 23Q121 6 133 7Q124 9 120 22Z"/>
+          <g fill="white" stroke="#cadce7" stroke-width="1.2">
+            <rect x="104" y="24" width="38" height="11" rx="5.5" transform="rotate(9 123 30)"/>
+            <circle cx="151" cy="41" r="8"/>
+          </g>
+        </g>
+      </svg>
       <div class="header-actions">
         <span class="source-pill" id="source-pill" hidden><span class="source-dot"></span><span id="source-text">Deye Cloud</span></span>
         <button class="icon-button" id="refresh" title="Оновити дані" aria-label="Оновити дані"><svg><use href="#i-refresh"/></svg></button>
