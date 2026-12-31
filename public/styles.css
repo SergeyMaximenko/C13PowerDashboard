@@ -557,13 +557,11 @@ dialog::backdrop { background: #14273e60; backdrop-filter: blur(5px); }
 .panel > h2, .panel-head h2 { font-size: 20px; margin: 0; }
 /* Tab "Карта": the SvitloBot map on the whole screen, with a narrow head above it. */
 .map-panel { position: fixed; inset: 0; z-index: 60; display: flex; flex-direction: column; background: #fff; }
-.map-head { display: flex; align-items: center; gap: 12px; padding: 8px 12px; }
-.map-heading { min-width: 0; margin-right: auto; }
-.map-heading h2 { margin: 0; font-size: 16px; line-height: 1.25; }
-.map-open { color: #2866b3; font-size: 13px; font-weight: 600; text-decoration: none; }
+.map-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 6px 10px; }
+.map-open { color: #2866b3; font-size: 14px; font-weight: 600; text-decoration: none; padding: 8px 2px; }
 .map-open:hover { text-decoration: underline; }
 /* "Закрити": a dark button with a neon frame. A wide gradient turns behind it and only a 2px rim stays visible. */
-.map-close { position: relative; z-index: 0; flex-shrink: 0; overflow: hidden; padding: 11px 18px; border: 0; border-radius: 13px; background: transparent; color: #fff; font-size: 15px; font-weight: 700; white-space: nowrap; box-shadow: 0 0 14px #6366f199; }
+.map-close { position: relative; z-index: 0; flex-shrink: 0; overflow: hidden; padding: 9px 16px; border: 0; border-radius: 13px; background: transparent; color: #fff; font-size: 15px; font-weight: 700; white-space: nowrap; box-shadow: 0 0 14px #6366f199; }
 .map-close::before { content: ""; position: absolute; z-index: -2; left: 50%; top: 50%; width: 260px; height: 260px; margin: -130px 0 0 -130px;
   background: conic-gradient(#22d3ee, #6366f1, #e879f9, #0b1530, #22d3ee); animation: map-spin 3s linear infinite; }
 .map-close::after { content: ""; position: absolute; z-index: -1; inset: 2px; border-radius: 11px; background: #0b1530; }
