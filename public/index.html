@@ -320,19 +320,18 @@
 
     <p class="report-note" id="report-note" role="status" hidden></p>
 
-    <!-- The map of SvitloBot around the building. It is loaded only when the tab is opened (see generator.js). -->
+    <!-- The map of SvitloBot around the building, on the whole screen. It is loaded only when the tab is opened (generator.js). -->
     <div class="pane" data-pane="map" hidden>
-      <section class="panel map-panel" aria-labelledby="map-title">
-        <div class="panel-head">
-          <h2 id="map-title">Карта відключень в режимі реального часу</h2>
-          <div class="map-actions">
-            <button type="button" class="map-full" id="map-full" aria-pressed="false">⤢ На весь екран</button>
+      <section class="map-panel" aria-labelledby="map-title">
+        <div class="map-head">
+          <div class="map-heading">
+            <h2 id="map-title">Карта відключень в режимі реального часу</h2>
             <a class="map-open" href="https://svitlobot.in.ua/map?lat=50.3925&amp;lng=30.6255&amp;zoom=15" target="_blank" rel="noopener">Відкрити окремо ↗</a>
           </div>
+          <button type="button" class="map-close" id="map-close">✕ Закрити</button>
         </div>
         <iframe class="map-frame" id="outage-map" title="Карта відключень СвітлоБота" allow="geolocation"
           data-src="https://svitlobot.in.ua/map?lat=50.3925&amp;lng=30.6255&amp;zoom=15"></iframe>
-        <p class="map-note">Карта та дані: СвітлоБот. Якщо карта не завантажується, натисніть «Відкрити окремо».</p>
       </section>
     </div>
 

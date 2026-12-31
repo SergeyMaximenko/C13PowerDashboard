@@ -230,25 +230,13 @@ const reload = () => load($('from').value, $('to').value);
 let loadedPeriod = '';
 function syncApply() { $('apply').hidden = $('from').value + '|' + $('to').value === loadedPeriod; }
 
-// ---------- The map on the whole screen ----------
+// ---------- The map ----------
 
-// Only classes change, so the frame is not reloaded. The "back" button of the phone and Esc close the full screen too.
-function setMapFull(on) {
-  document.querySelector('.map-panel').classList.toggle('is-full', on);
-  document.documentElement.classList.toggle('map-full-open', on);
-  $('map-full').textContent = on ? '✕ Закрити' : '⤢ На весь екран';
-  $('map-full').setAttribute('aria-pressed', String(on));
-}
-const mapIsFull = () => $('map-full').getAttribute('aria-pressed') === 'true';
-function openMapFull() {
-  if (mapIsFull()) return;
-  history.pushState({ mapFull: true }, '');
-  setMapFull(true);
-}
-function startMapFull() {
-  $('map-full').addEventListener('click', () => (mapIsFull() ? history.back() : openMapFull()));
-  window.addEventListener('popstate', () => { if (mapIsFull()) setMapFull(false); });
-  document.addEventListener('keydown', event => { if (event.key === 'Escape' && mapIsFull()) history.back(); });
+// The tab "Карта" is the map on the whole screen. "Закрити" (or Esc, or "back" of the phone) returns to the tab it was
+// opened from; after a direct link there is no such tab, so it shows "Стан".
+function closeMap() {
+  if (history.state?.fromTab) history.back(); // the address changes and the tab before is shown
+  else showTab('state');
 }
 
 // ---------- Tabs ----------
@@ -262,15 +250,22 @@ function applyTab() {
   for (const button of document.querySelectorAll('[data-tab]')) button.setAttribute('aria-selected', String(button.dataset.tab === tab));
   for (const pane of document.querySelectorAll('[data-pane]')) pane.hidden = pane.dataset.pane !== tab;
   $('report-note').hidden = !isReportTab(tab) || !$('report-note').dataset.has;
+  document.documentElement.classList.toggle('map-open-now', tab === 'map'); // the page under the map does not scroll
   // The map is a foreign page with a robot check: load it only when somebody opens its tab.
   const map = $('outage-map');
   if (tab === 'map' && !map.getAttribute('src')) map.src = map.dataset.src;
 }
 function showTab(name, updateAddress = true) {
+  const from = tab;
   tab = name;
   applyTab();
   if (updateAddress) {
-    try { history.replaceState(null, '', name === 'state' ? location.pathname + location.search : '#' + name); } catch { /* the address stays as it is */ }
+    const address = name === 'state' ? location.pathname + location.search : '#' + name;
+    try {
+      // The map gets its own history entry, so that closing it goes back to the tab before.
+      if (name === 'map' && from !== 'map') history.pushState({ fromTab: from }, '', address);
+      else history.replaceState(name === 'map' ? history.state : null, '', address);
+    } catch { /* the address stays as it is */ }
   }
   // Data of the report are loaded when its tab is opened for the first time and again when they are older than a minute.
   if (isReportTab(name) && (!loadedOnce || Date.now() - loadedAt > RELOAD_AFTER_MS)) reload();
@@ -285,11 +280,7 @@ function start() {
   $('days').replaceChildren(...skeletonRows(2));
   $('apply').hidden = true;
 
-  // A press on the tab "Карта" opens the map on the whole screen at once; "Закрити" leaves the tab with the usual map.
-  for (const button of document.querySelectorAll('[data-tab]')) button.addEventListener('click', () => {
-    showTab(button.dataset.tab);
-    if (button.dataset.tab === 'map') openMapFull();
-  });
+  for (const button of document.querySelectorAll('[data-tab]')) button.addEventListener('click', () => showTab(button.dataset.tab));
   // The link on the generator card (#fuel) and the browser's back button change the address: follow it.
   window.addEventListener('hashchange', () => showTab(tabFromHash(), false));
 
@@ -304,7 +295,8 @@ function start() {
   // The refresh button of the page header reloads the report when one of its tabs is open (the state is refreshed by app.js).
   $('refresh').addEventListener('click', () => { if (isReportTab(tab)) reload(); });
 
-  startMapFull();
+  $('map-close').addEventListener('click', closeMap);
+  document.addEventListener('keydown', event => { if (event.key === 'Escape' && tab === 'map') closeMap(); });
   showTab(tabFromHash(), false);
 }
 start();
