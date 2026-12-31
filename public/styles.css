@@ -42,7 +42,7 @@ main.dashboard.app-pinned { padding-top: calc(var(--header-height, 0px) + 6px); 
 .top-fixed .header-actions .icon-button { margin-left: 0; }
 .top-fixed .tabs { margin: 0; }
 /* Трохи стиснутий закріплений блок. */
-.top-fixed { padding-top: 23px; }
+.top-fixed { padding-top: 29px; }
 .top-fixed .header { margin-bottom: 14px; }
 .top-fixed .brandmark { width: 64px; height: 73px; font-size: 34px; }
 .top-fixed .subtitle { margin-top: 5px; font-size: 16px; }
@@ -50,7 +50,7 @@ main.dashboard.app-pinned { padding-top: calc(var(--header-height, 0px) + 6px); 
 .top-fixed .tabs { padding: 4.5px; }
 .top-fixed .tabs button { padding: 8.5px 20px; }
 @media (max-width: 760px) {
-  .top-fixed { padding-top: 14px; }
+  .top-fixed { padding-top: 21px; }
   .top-fixed .brandmark { width: 48px; height: 58px; font-size: 28px; }
   .top-fixed .identity h1 { font-size: 30px; }
   .top-fixed .subtitle { font-size: 13.5px; }
@@ -129,7 +129,16 @@ main.dashboard.app-pinned { padding-top: calc(var(--header-height, 0px) + 6px); 
    (right: gap + half a tree). */
 .title-row { display: flex; }
 .holiday-title { position: relative; }
-.title-hat { position: absolute; pointer-events: none; width: 36px; height: auto; right: -13px; top: -13px; stroke: none; }
+.title-hat { position: absolute; pointer-events: none; width: 36px; height: auto; right: -13px; top: -13px; stroke: none;
+  transform-origin: 35% 60%; animation: hat-hop 4s ease-in-out infinite;
+}
+@keyframes hat-hop {
+  0%, 54%, 100% { transform: none; }
+  36% { transform: none; animation-timing-function: ease-out; }
+  42% { transform: translateY(-8px) rotate(-7deg); animation-timing-function: ease-in; }
+  48% { transform: translateY(1px) rotate(2deg) scaleY(.95); }
+  51% { transform: translateY(-1px) rotate(-1deg); }
+}
 @media (max-width: 760px) {
   .top-fixed .identity > div { margin-top: 0; }
   .title-hat { width: 30px; right: -13px; top: -10px; }
