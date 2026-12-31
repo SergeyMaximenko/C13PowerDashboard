@@ -561,11 +561,11 @@ dialog::backdrop { background: #14273e60; backdrop-filter: blur(5px); }
   background: conic-gradient(#22d3ee, #818cf8, #e879f9, #c7d2fe, #22d3ee); animation: map-orbit 4s linear infinite; }
 .map-open-button::after, .map-close::after { content: ""; position: absolute; z-index: -1; inset: 2.5px; border-radius: 12.5px; background: #f5f9ff; }
 .map-open-button:hover::after, .map-close:hover::after { background: #fff; }
-.map-open-button { display: flex; align-items: center; justify-content: center; gap: 10px; width: max-content; margin: 0 auto 20px; padding: 13px 26px; border-radius: 15px; font-size: 16px; }
-.map-open-button svg { width: 22px; height: 22px; }
+.map-open-button { display: flex; align-items: center; justify-content: center; gap: 6px; width: max-content; margin: 0 auto 20px; padding: 8px 11px; border-radius: 15px; font-size: 13px; }
+.map-open-button svg { width: 16px; height: 16px; }
 .map-close { flex-shrink: 0; padding: 10px 18px; border-radius: 15px; font-size: 15px; }
 @keyframes map-orbit { to { transform: translate(-50%, -50%) rotate(360deg); } }
-@media (max-width: 760px) { .map-open-button { width: 100%; margin-bottom: 15px; } }
+@media (max-width: 760px) { .map-open-button { margin-bottom: 15px; } }
 
 /* The SvitloBot map on the whole screen, with a narrow head above it. */
 .map-panel { position: fixed; inset: 0; z-index: 60; display: flex; flex-direction: column; background: #fff; }
