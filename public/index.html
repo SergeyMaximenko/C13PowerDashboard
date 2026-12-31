@@ -116,7 +116,8 @@
     </header>
     <nav class="tabs" id="tabs" role="tablist" aria-label="Розділи">
       <button type="button" role="tab" data-tab="state" aria-selected="true">Стан</button>
-      <button type="button" role="tab" data-tab="fuel" aria-selected="false">Паливо та ТО</button>
+      <button type="button" role="tab" data-tab="map" aria-selected="false">Карта</button>
+      <button type="button" role="tab" data-tab="fuel" aria-selected="false">Паливо</button>
       <button type="button" role="tab" data-tab="generator" aria-selected="false">Генератор</button>
     </nav>
     </div>
@@ -319,8 +320,21 @@
 
     <p class="report-note" id="report-note" role="status" hidden></p>
 
+    <!-- The map of SvitloBot around the building. It is loaded only when the tab is opened (see generator.js). -->
+    <div class="pane" data-pane="map" hidden>
+      <section class="panel map-panel" aria-labelledby="map-title">
+        <div class="panel-head">
+          <h2 id="map-title">Карта відключень в режимі реального часу</h2>
+          <a class="map-open" href="https://svitlobot.in.ua/map?lat=50.3925&amp;lng=30.6255&amp;zoom=15" target="_blank" rel="noopener">Відкрити окремо ↗</a>
+        </div>
+        <iframe class="map-frame" id="outage-map" title="Карта відключень СвітлоБота" allow="geolocation"
+          data-src="https://svitlobot.in.ua/map?lat=50.3925&amp;lng=30.6255&amp;zoom=15"></iframe>
+        <p class="map-note">Карта та дані: СвітлоБот. Якщо карта не завантажується, натисніть «Відкрити окремо».</p>
+      </section>
+    </div>
+
     <div class="pane" data-pane="fuel" hidden>
-      <section class="panel" id="indicators" aria-label="Паливо та ТО">
+      <section class="panel" id="indicators" aria-label="Паливо">
         <div class="panel-head">
           <span class="ind-at" id="ind-at"></span>
         </div>

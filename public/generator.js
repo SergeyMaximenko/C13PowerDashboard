@@ -1,10 +1,12 @@
 import { formatDuration, formatElapsed, formatKw, formatLiters, shortDate, fullDate, timeOf, dateOf, weekday, shiftDay, kyivToday, isDay, dayRange,
   buildRows, statusLabel } from './generator-lib.js';
 
-// Tabs "Паливо та ТО" and "Генератор" of the main page. Both are fed by one request (/api/generator-report),
+// Tabs "Карта", "Паливо" and "Генератор" of the main page. Both are fed by one request (/api/generator-report),
 // which is made only when one of these tabs is opened (the "Стан" tab does not need it).
 const $ = id => document.getElementById(id);
-const TABS = ['state', 'fuel', 'generator'];
+const TABS = ['state', 'map', 'fuel', 'generator'];
+// Only these tabs show the report of the generator.
+const isReportTab = name => name === 'fuel' || name === 'generator';
 const DEFAULT_DAYS = 7;
 const RELOAD_AFTER_MS = 60000; // opening a tab again after this time asks for fresh data
 let run = 0;            // a newer request cancels the older one
@@ -238,7 +240,10 @@ function tabFromHash() {
 function applyTab() {
   for (const button of document.querySelectorAll('[data-tab]')) button.setAttribute('aria-selected', String(button.dataset.tab === tab));
   for (const pane of document.querySelectorAll('[data-pane]')) pane.hidden = pane.dataset.pane !== tab;
-  $('report-note').hidden = tab === 'state' || !$('report-note').dataset.has;
+  $('report-note').hidden = !isReportTab(tab) || !$('report-note').dataset.has;
+  // The map is a foreign page with a robot check: load it only when somebody opens its tab.
+  const map = $('outage-map');
+  if (tab === 'map' && !map.getAttribute('src')) map.src = map.dataset.src;
 }
 function showTab(name, updateAddress = true) {
   tab = name;
@@ -247,7 +252,7 @@ function showTab(name, updateAddress = true) {
     try { history.replaceState(null, '', name === 'state' ? location.pathname + location.search : '#' + name); } catch { /* the address stays as it is */ }
   }
   // Data of the report are loaded when its tab is opened for the first time and again when they are older than a minute.
-  if (name !== 'state' && (!loadedOnce || Date.now() - loadedAt > RELOAD_AFTER_MS)) reload();
+  if (isReportTab(name) && (!loadedOnce || Date.now() - loadedAt > RELOAD_AFTER_MS)) reload();
 }
 
 function start() {
@@ -272,7 +277,7 @@ function start() {
   $('to').addEventListener('input', syncApply);
   for (const button of document.querySelectorAll('[data-days]')) button.addEventListener('click', () => preset(Number(button.dataset.days)));
   // The refresh button of the page header reloads the report when one of its tabs is open (the state is refreshed by app.js).
-  $('refresh').addEventListener('click', () => { if (tab !== 'state') reload(); });
+  $('refresh').addEventListener('click', () => { if (isReportTab(tab)) reload(); });
 
   showTab(tabFromHash(), false);
 }
