@@ -25,6 +25,15 @@ body { overflow-x: clip; }
 main.dashboard { padding-top: 0; }
 .top-fixed { position: sticky; top: 0; z-index: 30; padding: 26px 0 10px; margin: 0 0 6px; }
 @media (max-width: 760px) { .top-fixed { padding-top: 16px; } }
+main.dashboard.app-pinned { padding-top: calc(var(--header-height, 0px) + 6px); }
+.app-pinned > .top-fixed {
+  position: fixed;
+  left: 0;
+  right: 0;
+  max-width: inherit;
+  margin: 0 auto;
+  padding-inline: inherit;
+}
 .top-fixed::before { content: ""; position: absolute; z-index: -1; top: 0; bottom: 0; left: calc(50% - 50vw); right: calc(50% - 50vw);
   /* The same background as the page (the gradient is fixed to the screen for both), so the strip and the page are one colour. */
   background: radial-gradient(ellipse at 5% 5%, #e7f1f9 0, transparent 50%), #f3f7fa; background-attachment: fixed; pointer-events: none; }.top-fixed .header { margin: 0 0 16px; padding: 0; flex-wrap: nowrap; align-items: center; gap: 14px; }
@@ -592,6 +601,25 @@ html.map-open-now { overflow: hidden; }
 .ind-empty { color: var(--muted); margin: 0; }
 
 /* Journal */
+.generator-actions { grid-column: 1 / -1; margin-top: auto; min-width: 0; }
+#generator-card { overflow: visible; padding-bottom: 27px; }
+.generator-actions summary { position: absolute; left: 50%; bottom: -14px; transform: translateX(-50%); width: 88px; padding-top: 18px; z-index: 1; display: flex; align-items: center; justify-content: center; cursor: pointer; list-style: none; min-height: 44px; color: #527997; }
+.generator-actions summary::-webkit-details-marker { display: none; }
+.generator-actions summary svg { width: 22px; height: 22px; stroke-width: 2; }
+.generator-actions summary:hover { color: #173e61; }
+.generator-actions[open] summary svg { transform: rotate(180deg); }
+.generator-links { container-type: inline-size; display: grid; grid-template-columns: minmax(0,1fr); gap: 8px; margin-top: 10px; }
+.generator-links a { display: flex; align-items: center; gap: 6px; padding: 10px 8px; min-height: 46px; border: 1px solid #d4e5f4; border-radius: 12px; background: white; color: #1c4f80; font-size: 13px; line-height: 1.4; font-weight: 600; text-decoration: none; text-align: left; }
+@media (max-width: 420px) {
+  .generator-links { margin-inline: -6px; }
+}
+.generator-links a:hover { background: #eef6ff; }
+.generator-links [aria-hidden] { font-size: 18px; }
+.generator-links small { white-space: nowrap; font-size: 12px; font-weight: 400; color: #536d83; }
+.generator-links a::after { content: '↗'; margin-left: auto; color: #46769c; font-size: 17px; }
+@container (max-width: 325px) {
+  .generator-links a::after { display: none; }
+}
 .presets { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 16px; }
 .presets button, .range button { padding: 10px 18px; border: 1px solid #d3dee8; border-radius: 13px; background: #ffffffa8; color: #38536b; font-size: 14px; font-weight: 600; }
 .presets button:hover, .range button:hover:not(:disabled) { background: #fff; border-color: #afc4d6; }

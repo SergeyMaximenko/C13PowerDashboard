@@ -364,6 +364,32 @@ document.addEventListener('visibilitychange', () => {
 });
 
 
+// Installed apps can restore a scrolled page. Keep the header outside the scroll flow.
+function pinAppHeader() {
+  const header = $('top-fixed');
+  if (!header || !('ResizeObserver' in window)) return;
+  const standalone = window.matchMedia('(display-mode: standalone)');
+  const dashboard = header.parentElement;
+  function measure() {
+    dashboard.style.setProperty('--header-height', header.offsetHeight + 'px');
+  }
+  const observer = new ResizeObserver(measure);
+  function sync() {
+    const pinned = standalone.matches || navigator.standalone === true;
+    dashboard.classList.toggle('app-pinned', pinned);
+    if (pinned) {
+      measure();
+      observer.observe(header);
+    } else {
+      observer.disconnect();
+      dashboard.style.removeProperty('--header-height');
+    }
+  }
+  standalone.addEventListener('change', sync);
+  sync();
+}
+pinAppHeader();
+
 // A home-screen app may resume the previous document without navigating.
 function watchBuild() {
   const current = document.querySelector('meta[name="c13-build"]')?.content;
