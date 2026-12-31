@@ -563,7 +563,7 @@ dialog::backdrop { background: #14273e60; backdrop-filter: blur(5px); }
 .map-open-button:hover::after, .map-close:hover::after { background: #fff; }
 .map-open-button { display: flex; align-items: center; justify-content: center; gap: 6px; width: max-content; margin: 0 auto 20px; padding: 8px 11px; border-radius: 15px; font-size: 13px; }
 .map-open-button svg { width: 16px; height: 16px; }
-.map-close { flex-shrink: 0; padding: 10px 18px; border-radius: 15px; font-size: 15px; }
+.map-close { flex-shrink: 0; padding: 8px 11px; border-radius: 15px; font-size: 13px; }
 @keyframes map-orbit { to { transform: translate(-50%, -50%) rotate(360deg); } }
 @media (max-width: 760px) { .map-open-button { margin-bottom: 15px; } }
 
