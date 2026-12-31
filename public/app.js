@@ -327,7 +327,13 @@ function showExample() {
   if (mode === 'loading') { render({ stale: true, collectedAt: null, grid: 'unknown', output: 'unknown', soc: null, events: {} }, true); $('generator-card').hidden = false; notice(''); $('data-time').textContent = 'Завантажуємо дані…'; }
   else render(example(mode), true);
 }
+function setServiceOpen(open) {
+  $('service-open').setAttribute('aria-expanded', String(open));
+  $('generator-actions').hidden = !open;
+}
+$('service-open').addEventListener('click', () => setServiceOpen($('generator-actions').hidden));
 $('refresh').addEventListener('click', () => {
+  setServiceOpen(false);
   if (isExample()) return showExample();
   // Data loaded less than 10 s ago are already fresh: only play a short spin, send nothing.
   if (!loading && Date.now() - lastLoadedAt < 10000) {

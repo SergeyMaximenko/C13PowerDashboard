@@ -602,12 +602,9 @@ html.map-open-now { overflow: hidden; }
 
 /* Journal */
 .generator-actions { grid-column: 1 / -1; margin-top: auto; min-width: 0; }
-#generator-card { overflow: visible; padding-bottom: 27px; }
-.generator-actions summary { position: absolute; left: 50%; bottom: -14px; transform: translateX(-50%); width: 88px; padding-top: 18px; z-index: 1; display: flex; align-items: center; justify-content: center; cursor: pointer; list-style: none; min-height: 44px; color: #527997; }
-.generator-actions summary::-webkit-details-marker { display: none; }
-.generator-actions summary svg { width: 22px; height: 22px; stroke-width: 2; }
-.generator-actions summary:hover { color: #173e61; }
-.generator-actions[open] summary svg { transform: rotate(180deg); }
+.service-open[aria-expanded="true"] { background: #e4f2ff; border-color: #85aac9; }
+.service-open::after { content: ""; position: absolute; inset: -8px 0; }
+@media (max-width: 760px) { #generator-card .card-icon { margin-bottom: 34px; } }
 .generator-links { container-type: inline-size; display: grid; grid-template-columns: minmax(0,1fr); gap: 8px; margin-top: 10px; }
 .generator-links a { display: flex; align-items: center; gap: 6px; padding: 10px 8px; min-height: 46px; border: 1px solid #d4e5f4; border-radius: 12px; background: white; color: #1c4f80; font-size: 13px; line-height: 1.4; font-weight: 600; text-decoration: none; text-align: left; }
 @media (max-width: 420px) {
@@ -739,13 +736,13 @@ html[data-maintenance] .maintenance { display: block; }
 html[data-maintenance] :is(.tabs, .pane, .report-note, .header-actions, .install-help-button) { display: none !important; }
 
 /* ---------- "Графік" button at the mains icon and its window ---------- */
-#grid-card .card-icon { position: relative; }
+:is(#grid-card, #generator-card) .card-icon { position: relative; }
 /* Room for the button under the icon: the same in every card, so the titles stay in one line. On phones the icon
    column already has the space. */
 @media (min-width: 761px) { .status-card .card-icon { margin-top: 8px; margin-bottom: 36px; } }
-.card-icon .schedule-open { position: absolute; left: 50%; top: calc(100% + 6px); transform: translateX(-50%); display: inline-flex; align-items: center; gap: 4px; padding: 4px 10px; border: 1px solid #cfdde8; border-radius: 20px; background: #fff; color: #38536b; font-size: 11px; font-weight: 700; line-height: 1.3; white-space: nowrap; box-shadow: 0 3px 10px #1c3c551f; }
-.card-icon .schedule-open:hover { border-color: #9fb8cc; }
-.card-icon .schedule-open svg { width: 13px; height: 13px; stroke-width: 2; animation: none; }
+.card-icon :is(.schedule-open, .service-open) { position: absolute; left: 50%; top: calc(100% + 6px); transform: translateX(-50%); display: inline-flex; align-items: center; gap: 4px; padding: 4px 10px; border: 1px solid #cfdde8; border-radius: 20px; background: #fff; color: #38536b; font-size: 11px; font-weight: 700; line-height: 1.3; white-space: nowrap; box-shadow: 0 3px 10px #1c3c551f; }
+.card-icon :is(.schedule-open, .service-open):hover { border-color: #9fb8cc; }
+.card-icon :is(.schedule-open, .service-open) svg { width: 13px; height: 13px; stroke-width: 2; animation: none; }
 /* The dialog covers the screen and is itself invisible; the window is inside it (see app.js). cursor: pointer also tells
    iPhone Safari that the area can be tapped. */
 #schedule-dialog { position: fixed; inset: 0; width: 100%; height: 100%; max-width: 100%; max-height: 100%; margin: 0; padding: 14px; border: 0; border-radius: 0; background: transparent; box-shadow: none; overflow: auto; cursor: pointer; }
@@ -756,4 +753,4 @@ html[data-maintenance] :is(.tabs, .pane, .report-note, .header-actions, .install
 #schedule-dialog::backdrop { background: #14273e80; backdrop-filter: none; }
 #schedule-title { font-size: 22px; }
 .schedule-body { margin-top: 16px; padding-left: 0; }
-@media (max-width: 350px) { .card-icon .schedule-open { padding: 3px 7px; font-size: 10px; } }
+@media (max-width: 350px) { .card-icon :is(.schedule-open, .service-open) { padding: 3px 7px; font-size: 10px; } }

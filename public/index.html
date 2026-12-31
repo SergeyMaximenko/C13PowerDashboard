@@ -205,6 +205,7 @@
               <circle class="gen-puff gen-puff2" cx="55" cy="12" r="2.2"/>
               <circle class="gen-puff gen-puff3" cx="55" cy="12" r="1.8"/>
             </svg>
+            <button type="button" class="service-open" id="service-open" aria-expanded="false" aria-controls="generator-actions">Сервіс <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 2h4l.5 2.5 2.2.9 2.1-1.4 2.8 2.8-1.4 2.1.9 2.1H23v3h-2.2l-.9 2.1 1.2 1.9-2.8 2.8-2.1-1.4-2.2.9V22h-4v-2l-2.2-.9-2 1.3L3 17.6l1.3-2-.9-2H1v-3h2.4l.9-2L3 6.5l2.8-2.8 2 1.3 2.2-.9Z"/><circle cx="12" cy="12" r="3.5"/></svg></button>
           </div>
           <h2>Генератор</h2>
           <p class="main-value output-value gen-value" id="generator-value">Невідомо</p>
@@ -218,8 +219,7 @@
               <p class="fuel-left" id="fuel-left" hidden><span>Вистачить приблизно на</span><b id="fuel-left-time"></b></p>
             </div>
           </div>
-          <details class="generator-actions">
-            <summary aria-label="Заправка та ТО генератора"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l7 6 7-6M5 12l7 6 7-6"/></svg></summary>
+          <div class="generator-actions" id="generator-actions" hidden>
             <div class="generator-links">
               <a href="https://t.me/Chavdar13_2bot//?startapp=IsTest%3DNo" target="_blank" rel="noopener noreferrer">
                 <span aria-hidden="true">⛽</span><span>Внести показники заправки <small>(через Telegram)</small></span>
@@ -231,7 +231,7 @@
                 <span aria-hidden="true">🔧</span><span>Внести показники ТО <small>(через Telegram)</small></span>
               </a>
             </div>
-          </details>
+          </div>
         </article>
 
         <article class="status-card" id="output-card" data-state="unknown">
