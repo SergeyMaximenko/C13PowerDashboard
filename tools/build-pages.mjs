@@ -1,6 +1,6 @@
 // Copies the page from public/ into dist/ for GitHub Pages and adds a content version to the scripts and styles,
 // so a browser never combines new HTML with an old cached script. Data comes from the Cloudflare Worker.
-//  - index.html: the page with the tabs "Стан", "Паливо", "Генератор" (app.js, generator.js + generator-lib.js, styles.css)
+//  - index.html: the page with the tabs "Стан", "Паливо та ТО", "Генератор" (app.js, generator.js + generator-lib.js, styles.css)
 import { createHash } from 'node:crypto';
 import { mkdir, readFile, writeFile, copyFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';

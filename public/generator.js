@@ -1,7 +1,7 @@
 import { formatDuration, formatElapsed, formatKw, formatLiters, shortDate, fullDate, timeOf, dateOf, weekday, shiftDay, kyivToday, isDay, dayRange,
   buildRows, statusLabel } from './generator-lib.js';
 
-// Tabs "Карта", "Паливо" and "Генератор" of the main page. Both are fed by one request (/api/generator-report),
+// Tabs "Карта", "Паливо та ТО" and "Генератор" of the main page. Both are fed by one request (/api/generator-report),
 // which is made only when one of these tabs is opened (the "Стан" tab does not need it).
 const $ = id => document.getElementById(id);
 const TABS = ['state', 'map', 'fuel', 'generator'];
@@ -232,8 +232,9 @@ function syncApply() { $('apply').hidden = $('from').value + '|' + $('to').value
 
 // ---------- The map ----------
 
-// The tab "Карта" is the map on the whole screen. "Закрити" (or Esc, or "back" of the phone) returns to the tab it was
-// opened from; after a direct link there is no such tab, so it shows "Стан".
+// The button "Карта в реальному часі" on "Стан" opens the map on the whole screen ("map" is a view without its own tab
+// button). "Закрити" (or Esc, or "back" of the phone) returns to where it was opened from; after a direct link #map it
+// shows "Стан".
 function closeMap() {
   if (history.state?.fromTab) history.back(); // the address changes and the tab before is shown
   else showTab('state');
@@ -295,6 +296,7 @@ function start() {
   // The refresh button of the page header reloads the report when one of its tabs is open (the state is refreshed by app.js).
   $('refresh').addEventListener('click', () => { if (isReportTab(tab)) reload(); });
 
+  $('open-map').addEventListener('click', () => showTab('map'));
   $('map-close').addEventListener('click', closeMap);
   document.addEventListener('keydown', event => { if (event.key === 'Escape' && tab === 'map') closeMap(); });
   showTab(tabFromHash(), false);

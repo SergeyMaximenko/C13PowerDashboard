@@ -43,7 +43,7 @@ test('Pages artifact has relative assets, versioned script and styles, and no se
       const png = await readFile(path.join(directory, icon.src));
       assert.equal(png.readUInt32BE(16) + 'x' + png.readUInt32BE(20), icon.sizes);
     }
-    // The tabs script ("Паливо", "Генератор"): versioned, and the import of the helper module is versioned too.
+    // The tabs script ("Паливо та ТО", "Генератор"): versioned, and the import of the helper module is versioned too.
     const script = await readFile(path.join(directory, 'generator.js'), 'utf8');
     const hash = file => readFile(new URL('../public/' + file, import.meta.url)).then(bytes => createHash('sha256').update(bytes).digest('hex').slice(0, 16));
     assert.ok(html.includes('src="./generator.js?v=' + createHash('sha256').update(script).digest('hex').slice(0, 16) + '"'));

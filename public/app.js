@@ -464,7 +464,7 @@ function initRelease() {
 }
 initRelease();
 
-// ---- The "Графік" button at the mains icon: the block "Запланові відключення" (the same one the tab "Паливо"
+// ---- The "Графік" button at the mains icon: the block "Запланові відключення" (the same one the tab "Паливо та ТО"
 // shows) in a window. It is requested only when the button is pressed; the Worker returns it already sanitized.
 const SCHEDULE_TITLE = /^запланові відключення/i;
 const SCHEDULE_WAIT_MS = 500;
