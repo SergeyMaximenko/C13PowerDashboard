@@ -313,6 +313,16 @@ h1 { font-size: clamp(27px, 3.4vw, 42px); line-height: 1.14; letter-spacing: -1.
 .cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
 @media (min-width: 1200px) { .cards { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 .status-card[hidden] { display: none; }
+#battery-forecast {
+  margin-top: 12px; padding: 11px 14px; border-left: 3px solid #c88b31;
+  border-radius: 0 10px 10px 0; background: #f9eed94d;
+  font-size: 14px; line-height: 1.45; color: #435872; font-variant-numeric: tabular-nums;
+}
+#battery-remaining { display: block; margin: 2px 0; font-size: 21px; color: #805216; }
+#battery-forecast[data-mode="charging"] { border-color: #27836a; background: #e2f5ee; }
+#battery-forecast[data-mode="charging"] #battery-remaining { color: #18644e; }
+#battery-until { font-weight: 600; }
+.cards.skeleton #battery-forecast { display: none; }
 .battery-warning { margin-top: 14px; color: var(--red); font-size: 14px; line-height: 1.5; }
 .battery-warning strong { display: block; font-size: 16px; font-weight: 700; margin-bottom: 4px; }
 .battery-warning p { margin: 0 0 6px; }

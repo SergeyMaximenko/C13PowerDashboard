@@ -9,6 +9,46 @@ let snapshot = null, loading = false, requestVersion = 0, lastLoadedAt = 0, retr
 let displayedMeasurementTime = null;
 let displayedGridEvent = null;
 let displayedGenerator = null;
+// Display settings only. Energy per full cycle estimated from C13 Deye readings.
+const BATTERY_CUTOFF_PERCENT = 6;
+const GENERATOR_START_PERCENT = 10;
+const BATTERY_DISCHARGE_KWH = 165;
+const BATTERY_CHARGE_KWH = 170;
+let batteryEnd = null;
+function estimateBatteryEnd(data) {
+  const {soc, batteryMode, batteryWatts, collectedAt} = data;
+  const charging = batteryMode === 'charging';
+  if (data.stale || (!charging && batteryMode !== 'discharging') ||
+      ![soc,batteryWatts,collectedAt].every(Number.isFinite) ||
+      soc < 0 || soc > 100 || batteryWatts === 0) return null;
+  const percent = charging ? 100 - soc : soc - BATTERY_CUTOFF_PERCENT;
+  if (percent <= 0) return null;
+  // WorkerSync sends the magnitude for both modes, demo data can use signed watts.
+  const energyWh = (charging ? BATTERY_CHARGE_KWH : BATTERY_DISCHARGE_KWH) * 1000 * percent / 100;
+  return collectedAt + energyWh / Math.abs(batteryWatts) * 3600000;
+}
+const forecastDay = new Intl.DateTimeFormat('sv-SE', {timeZone:'Europe/Kyiv',year:'numeric',month:'2-digit',day:'2-digit'});
+function forecastTime(at, now) {
+  const today = forecastDay.format(now);
+  const day = forecastDay.format(at);
+  const tomorrow = new Date(Date.parse(today + 'T00:00:00Z') + 86400000).toISOString().slice(0,10);
+  const prefix = day === today ? '' : day === tomorrow ? 'завтра, ' : date.format(at) + ', ';
+  return 'До ' + prefix + clock.format(at);
+}
+function updateBatteryForecast() {
+  const now = Date.now();
+  const visible = batteryEnd && now >= batteryEnd.measuredAt &&
+    now - batteryEnd.measuredAt <= STALE_AFTER_MS && batteryEnd.at > now &&
+    Number.isFinite(new Date(batteryEnd.at).getTime());
+  $('battery-forecast').hidden = !visible;
+  if (!visible) return;
+  const minutes = Math.floor((batteryEnd.at - now) / 60000);
+  const hours = Math.floor(minutes / 60);
+  const duration = [hours && hours + ' год.', minutes % 60 && minutes % 60 + ' хв.'].filter(Boolean).join(' ');
+  $('battery-remaining').textContent = duration || 'менш ніж хвилину';
+  $('battery-until').textContent = forecastTime(batteryEnd.at, now);
+}
+
 const isExample = () => $('view-mode').value !== 'live';
 // First load: grey bars in the cards and bouncing bubbles instead of the cloud-delay note.
 function setLoading(on) {
@@ -244,7 +284,14 @@ function render(data, example = false) {
   $('battery-load').hidden = stale || batteryWatts === null;
   $('battery-load-value').textContent = batteryWatts === null ? '—' : decimal.format(batteryWatts < 1000 ? batteryWatts : batteryWatts / 1000);
   $('battery-load-unit').textContent = batteryWatts !== null && batteryWatts < 1000 ? 'Вт' : 'кВт';
-  // Warning for residents: the battery feeds the house and will switch off at 6% (the generator should start below 10%).
+  $('generator-start-percent').textContent = GENERATOR_START_PERCENT + '%';
+  $('battery-cutoff').textContent = BATTERY_CUTOFF_PERCENT + '%';
+  $('battery-forecast-label').textContent = charging ? 'До 100% залишилося приблизно' :
+    'За такого споживання заряду до ' + BATTERY_CUTOFF_PERCENT + '% вистачить приблизно на';
+  $('battery-forecast').dataset.mode = data.batteryMode;
+  const forecastAt = stale ? null : estimateBatteryEnd(data);
+  batteryEnd = forecastAt === null ? null : {at:forecastAt, measuredAt:data.collectedAt};
+  updateBatteryForecast();
   $('battery-warning').hidden = !(!stale && grid === 'off' && data.batteryMode === 'discharging');
   // The logo and the garland of the New Year tree glow in the colour of the state: green (mains), amber (generator),
   // red (no power); no glow while unknown.
@@ -363,6 +410,7 @@ refresh();
 // to the page after a while (at most once a minute), so an idle page makes no requests.
 setInterval(() => { updateMeasurementAge(); updateGridDuration(); updateGeneratorTimes(); }, 1000);
 setInterval(() => {
+  updateBatteryForecast();
   if (!isExample() && snapshot && Date.now() - snapshot.collectedAt > STALE_AFTER_MS) render(snapshot);
 }, 15000);
 document.addEventListener('visibilitychange', () => {
